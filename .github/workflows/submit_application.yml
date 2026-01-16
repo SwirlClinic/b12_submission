@@ -1,0 +1,28 @@
+name: Submit B12 Application
+
+on:
+  # Allow manual triggering from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      
+      - name: Submit application to B12
+        env:
+          APPLICANT_NAME: "Eric Trang"
+          APPLICANT_EMAIL: "me@erictrang.com"
+          RESUME_LINK: "https://erictrang.com/erictrang_fullresume.pdf"
+          REPOSITORY_LINK: "${{ github.server_url }}/${{ github.repository }}"
+          ACTION_RUN_LINK: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          SIGNING_SECRET: "hello-there-from-b12"
+        run: python submit_application.py
